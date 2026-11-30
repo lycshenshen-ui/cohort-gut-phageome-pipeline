@@ -1,0 +1,27 @@
+step	analysis	code_file	input	output	note
+01	FASTQ audit	code/01_data_audit/make_fastq_audit_safe.py	FASTQ file list	sample_fastq_audit.tsv	Actual executed script
+02	Metadata-FASTQ matching	code/01_data_audit/check_metadata_fastq_match.py	metadata_raw.tsv + sample_fastq_audit.tsv	metadata_fastq_match.tsv	Actual executed script
+03	Read quality control	code/02_quality_control/run_fastp_S1.sh	Raw paired-end FASTQ	fastp-cleaned FASTQ + HTML/JSON reports	Representative sample-specific executed script
+04	Human-read removal	code/03_host_removal/run_host_removed_S1.sh	fastp-cleaned paired-end FASTQ	non-human paired-end FASTQ	Representative sample-specific executed script
+05	Preliminary MEGAHIT assembly	code/04_assembly/run_megahit_S1.sh	non-human paired-end FASTQ	MEGAHIT final contigs	Preliminary/comparative workflow
+06	Primary metaSPAdes assembly	code/04_assembly/run_metaspades_one_sample.sh	non-human paired-end FASTQ	metaSPAdes contigs.fasta	Primary assembly workflow
+07	Viral sequence detection	code/05_viral_detection/run_genomad_one_sample.sh	metaSPAdes contigs	geNomAD viral FASTA and result directory	Actual executed script
+08	CheckV quality assessment	code/06_checkv/run_checkv_one_sample.sh	geNomAD viral FASTA	CheckV result directory	Actual executed script
+09	Conservative viral FASTA extraction	code/06_checkv/extract_full60_conservative_fasta.py	filtered CheckV table + per-sample viral FASTA	3,132-sequence conservative viral FASTA	Actual executed script
+10	ANI95/coverage85 vOTU clustering	code/07_votu_clustering/run_full60_ani95_af85.sh	3,132 viral sequences	2,143-cluster table	Actual executed script
+11	ANI calculation	code/11_supporting_tools/blastani.py	all-vs-all BLAST output	ANI and alignment coverage table	Supporting tool called by clustering workflow
+12	Centroid clustering	code/11_supporting_tools/cluster.py	FASTA + ANI/coverage table	centroid cluster table	Supporting tool called by clustering workflow
+13	vOTU read mapping	code/08_mapping_abundance/run_full60_votu_mapping_one_sample.sh	non-human reads + 2,143-vOTU Bowtie2 index	sorted BAM + raw coverage	Actual executed script
+14	id90/id95 identity filtering	code/08_mapping_abundance/run_full60_identity_coverage_one_sample.sh	mapped BAM	id90 and id95 coverage tables	Actual executed script
+15	Matrix construction	code/08_mapping_abundance/build_full60_identity_matrices.py	60-sample id90/id95 coverage tables	12 vOTU matrices + QC summaries	Actual executed script
+16	vOTU prevalence summary	code/09_diversity/summarize_full60_votu_prevalence.py	breadth75 presence matrices	prevalence tables and threshold summaries	Actual executed script
+17	Prevalence20 matrix export	code/09_diversity/export_prevalence20_filtered_matrices.py	prevalence20 vOTU IDs + full matrices	filtered prevalence20 matrices	Actual executed script
+18	Alpha diversity	code/09_diversity/calc_full60_alpha_diversity_tests.py	presence_breadth75 + numreads matrices + metadata	alpha diversity values, summaries, and tests	Actual executed script
+19	Alpha-depth diagnostic	code/09_diversity/check_full60_alpha_depth_bias.py	alpha diversity + depth metrics	depth-diagnostic tables	Actual executed script
+20	Beta diversity	code/09_diversity/run_full60_beta_diversity_vegan_v3_full_vs_filtered.R	full2143 and prevalence20 matrices + metadata	PCoA coordinates, PERMANOVA, order check, PERMDISP	Actual executed script
+21	PCoA plotting	code/09_diversity/plot_full60_beta_pcoa_from_coordinates.R	PCoA coordinates	PCoA figures	Separate plotting script
+22	Beta-result summarization	code/09_diversity/summarize_full60_beta_diversity_results.R	beta-diversity result tables	summary outputs	Actual retained analysis script
+23	Presence-based vOTU screening	code/10_candidate_analysis/run_full60_votu_presence_screening_v1.R	id90/id95 breadth75 presence matrices + metadata	presence-screening tables	Actual executed script
+24	Candidate follow-up and ranking	code/10_candidate_analysis/run_full60_votu_candidate_followup_v1_1.R	presence + numreads matrices + metadata	abundance/phenotype associations + candidate ranking	Actual executed script
+25	Age-adjusted partial correlation	code/10_candidate_analysis/run_full60_partial_corr_ageadjusted_v1.R	numreads matrices + metadata	age-adjusted partial-correlation tables	Withheld pending publication (hardcodes candidate vOTU IDs); see code/10_candidate_analysis/WITHHELD.md
+26	Lead-candidate statistical robustness	code/10_candidate_analysis/check_<candidate>_statistical_robustness_v2.R	continuous associations + age-adjusted results + metadata	multiple-FDR and candidate robustness tables	Withheld pending publication; filename redacted (contains candidate vOTU ID)

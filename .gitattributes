@@ -1,0 +1,12 @@
+# Keep LF in the repository for everything text, regardless of the platform the
+# commit was made on. Shell scripts with CRLF fail on Linux with
+# "bad interpreter: /bin/bash^M", which is exactly how these would be run.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.pbs  text eol=lf
+*.py   text eol=lf
+*.R    text eol=lf
+*.md   text eol=lf
+*.tsv  text eol=lf
+*.cff  text eol=lf

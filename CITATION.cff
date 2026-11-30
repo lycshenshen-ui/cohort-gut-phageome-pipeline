@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: Gut Phageome Analysis Pipeline
+message: >-
+  If you use this pipeline, please cite it using the metadata below.
+type: software
+authors:
+  - given-names: Yuchang
+    family-names: Liu
+    orcid: "https://orcid.org/0009-0002-1078-127X"
+    affiliation: >-
+      Graduate School of Medicine, Osaka University, Osaka, Japan
+abstract: >-
+  Analysis code for recovering, dereplicating and quantifying gut
+  bacteriophage genomes from paired-end shotgun metagenomes, and for
+  testing their association with host cardiovascular phenotypes.
+  Covers quality control, human-read removal, metagenomic assembly,
+  viral identification and completeness assessment, ANI-based vOTU
+  clustering, identity-filtered abundance estimation, alpha and beta
+  diversity, and covariate-adjusted association analysis.
+keywords:
+  - bioinformatics
+  - metagenomics
+  - gut virome
+  - bacteriophage
+  - vOTU
+  - reproducible research
+license: MIT

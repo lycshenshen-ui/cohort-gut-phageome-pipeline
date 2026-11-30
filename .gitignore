@@ -1,0 +1,114 @@
+# ===========================================================================
+# This repository is CODE ONLY.
+#
+# The rules below are deliberately aggressive: they block data by file type,
+# so that an accidental `git add .` cannot commit sequencing reads, abundance
+# matrices, participant metadata or unpublished results.
+#
+# If you ever need to commit a file that matches one of these patterns, add it
+# explicitly with `git add -f <file>` and look at it first.
+# ===========================================================================
+
+# --- your real configuration (contains absolute paths) ---------------------
+config/config.sh
+
+# --- sequencing data -------------------------------------------------------
+*.fq
+*.fq.gz
+*.fastq
+*.fastq.gz
+*.sra
+*.fa
+*.fna
+*.faa
+*.fasta
+*.fasta.gz
+*.fa.gz
+*.gbk
+*.gff
+*.gff3
+
+# --- alignments and indices ------------------------------------------------
+*.sam
+*.bam
+*.bai
+*.cram
+*.bt2
+*.bt2l
+*.ebwt
+*.paf
+*.bed
+
+# --- tabular results, matrices, metadata -----------------------------------
+# CODE_INDEX.tsv is the one tracked table and is force-added below.
+*.tsv
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.rds
+*.RData
+*.h5
+*.hdf5
+*.npz
+*.npy
+!CODE_INDEX.tsv
+
+# --- figures and reports ---------------------------------------------------
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+*.eps
+*.tiff
+*.pptx
+*.docx
+
+# --- archives --------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+
+# --- cluster and run artefacts ---------------------------------------------
+*.o[0-9]*
+*.e[0-9]*
+*.log
+logs/
+slurm-*.out
+.snakemake/
+work/
+results/
+output/
+reports/
+tmp/
+scratch/
+
+# --- language and editor junk ----------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+.Rhistory
+.RData
+.Rproj.user/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*~
+*.swp
+
+# --- credentials -----------------------------------------------------------
+.env
+*.pem
+*.key
+id_rsa*
+.netrc
